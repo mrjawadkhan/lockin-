@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Lockin — Take Back Your Life</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap');
+
+:root {
+  --bg: #f5f0e8;
+  --white: #ffffff;
+  --card: #ffffff;
+  --border: #e8e0d0;
+  --text: #1a1a2e;
+  --muted: #9b8ea0;
+  --green: #2ecc71;
+  --green-light: #d5f5e3;
+  --red: #e74c3c;
+  --red-light: #fdecea;
+  --orange: #ff6b35;
+  --orange-light: #fff0eb;
+  --yellow: #f39c12;
+  --yellow-light: #fef9e7;
+  --blue: #3498db;
+  --blue-light: #ebf5fb;
+  --purple: #9b59b6;
+  --brain-color: #d4896a;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --radius: 20px;
+  --tab-h: 80px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #e8e2d8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* PHONE SHELL */
+.phone {
+  width: 390px;
+  height: 844px;
+  background: var(--bg);
+  border-radius: 50px;
+  box-shadow: 
+    0 0 0 12px #1a1a1a,
+    0 0 0 14px #333,
+    0 40px 80px rgba(0,0,0,0.4);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* STATUS BAR */
+.status-bar {
+  background: var(--bg);
+  padding: 14px 28px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.status-time { font-size: 16px; font-weight: 800; color: var(--text); }
+.status-icons { display: flex; gap: 6px; align-items: center; color: var(--text); font-size: 13px; }
+
+/* NOTCH */
+.notch {
+  width: 120px;
+  height: 30px;
+  background: #1a1a1a;
+  border-radius: 0 0 20px 20px;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+/* SCREEN */
+.screen {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TABS */
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: var(--tab-h);
+  scrollbar-width: none;
+}
+.tab-content::-webkit-scrollbar { display: none; }
+
+.tab-pane { display: none; padding: 0; }
+.tab-pane.active { display: block; animation: fadeUp 0.3s ease; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--tab-h);
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px 12px;
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 14px;
+  transition: all 0.2s;
+  border: none;
+  background: none;
+  font-family: 'Nunito', sans-serif;
+}
+
+.nav-item.active { background: var(--orange-light); }
+.nav-item .nav-icon { font-size: 22px; }
+.nav-item .nav-label { font-size: 10px; font-weight: 700; color: var(--muted); }
+.nav-item.active .nav-label { color: var(--orange); }
+
+/* CENTER DETOX BUTTON */
+.nav-item.center {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 4px var(--border), 0 4px 12px rgba(0,0,0,0.1);
+  padding: 0;
+  margin-bottom: 8px;
+  justify-content: center;
+}
+.nav-item.center .nav-icon { font-size: 28px; }
+.nav-item.center .nav-label { display: none; }
+
+/* ===== HOME TAB ===== */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px 0;
+}
+
+.home-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 28px;
+  color: var(--text);
+}
+
+.help-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* BRAIN CHARACTER */
+.brain-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 24px 10px;
+}
+
+.brain-wrap {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  cursor: pointer;
+}
+
+.brain-svg {
+  width: 140px;
+  height: 140px;
+  filter: drop-shadow(0 8px 20px rgba(212,137,106,0.3));
+  animation: float 3s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+.brain-svg:hover { transform: scale(1.08); }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Mood ring around brain */
+.brain-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box,
+              conic-gradient(var(--green) 0% 92%, var(--border) 92% 100%) border-box;
+  animation: ring-spin 3s linear infinite;
+}
+
+@keyframes ring-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* HEALTH SCORE */
+.health-score {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.score-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: 64px;
+  color: var(--text);
+  line-height: 1;
+  transition: color 0.5s;
+}
+
+.score-bar-wrap {
+  width: 200px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 10px;
+  margin: 8px auto 4px;
+  overflow: hidden;
+}
+
+.score-bar {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--green);
+  transition: width 1s ease;
+}
+
+.score-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* STATS CARDS */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px 24px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.stat-card-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.stat-card-value {
+  font-family: 'Fredoka One', cursive;
+  font-size: 28px;
+  color: var(--text);
+}
+
+.stat-card-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* TOP OFFENDERS */
+.section-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  margin: 0 24px 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.section-head {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.see-all {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+}
+
+.offender-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.offender-row:last-child { border-bottom: none; }
+
+.app-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.offender-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.offender-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.offender-bar-wrap {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.offender-bar {
+  height: 100%;
+  border-radius: 4px;
+}
+
+/* MOOD BANNER */
+.mood-banner {
+  margin: 0 24px 16px;
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+
+.mood-emoji { font-size: 36px; flex-shrink: 0; }
+
+.mood-text h3 { font-size: 14px; font-weight: 800; color: #7d3f00; margin-bottom: 2px; }
+.mood-text p { font-size: 12px; color: #a0522d; font-weight: 600; line-height: 1.4; }
+
+/* ===== HISTORY TAB ===== */
+.history-header {
+  padding: 20px 24px 12px;
+}
+.history-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 26px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.history-header p { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+.week-chart {
+  background: var(--white);
+  border-radius: var(--radius);
+  margin: 0 24px 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 100px;
+  margin-top: 12px;
+}
+
+.chart-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.8s ease;
+  cursor: pointer;
+  min-height: 4px;
+}
+
+.bar-fill:hover { opacity: 0.8; }
+
+.bar-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.bar-val {
+  font-size: 9px;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.history-list { padding: 0 24px; }
+
+.history-day {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.history-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.history-day-name { font-weight: 800; font-size: 14px; color: var(--text); }
+.history-day-total { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+/* ===== DETOX TAB ===== */
+.detox-header {
+  padding: 20px 24px 12px;
+  text-align: center;
+}
+.detox-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 26px;
+  color: var(--text);
+}
+.detox-header p { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+.detox-timer {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: var(--radius);
+  margin: 0 24px 16px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  color: white;
+}
+
+.timer-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: 56px;
+  line-height: 1;
+  margin: 10px 0;
+}
+
+.timer-label { font-size: 11px; opacity: 0.8; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+.timer-btn {
+  background: rgba(255,255,255,0.25);
+  color: white;
+  border: 2px solid rgba(255,255,255,0.5);
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: all 0.2s;
+}
+.timer-btn:hover { background: rgba(255,255,255,0.4); }
+.timer-btn.active { background: var(--red); border-color: var(--red); }
+
+.detox-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 24px 16px;
+}
+
+.detox-mode-card {
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  text-align: center;
+}
+.detox-mode-card:hover, .detox-mode-card.selected { border-color: var(--orange); transform: scale(1.02); }
+.detox-mode-card .mode-icon { font-size: 30px; margin-bottom: 6px; }
+.detox-mode-card .mode-name { font-weight: 800; font-size: 13px; color: var(--text); }
+.detox-mode-card .mode-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.streak-section {
+  background: var(--white);
+  border-radius: var(--radius);
+  margin: 0 24px 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.streak-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.s-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  border: 2px solid var(--border);
+  color: var(--muted);
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  flex-direction: column;
+  gap: 1px;
+}
+.s-dot.done { background: var(--green); border-color: var(--green); color: white; }
+.s-dot.today { border-color: var(--orange); color: var(--orange); animation: pulse-dot 2s infinite; }
+
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,107,53,0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(255,107,53,0); }
+}
+
+/* ===== BLOCKING TAB ===== */
+.blocking-header {
+  padding: 20px 24px 12px;
+}
+.blocking-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 26px;
+  color: var(--text);
+}
+.blocking-header p { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+
+.blocked-apps-list { padding: 0 24px; }
+
+.block-app-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.block-app-card:hover { transform: scale(1.01); }
+
+.block-app-info { flex: 1; }
+.block-app-name { font-weight: 800; font-size: 14px; color: var(--text); }
+.block-app-meta { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+.toggle-switch {
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  flex-shrink: 0;
+  border: none;
+}
+.toggle-switch.on { background: var(--green); }
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.toggle-switch.on::after { transform: translateX(20px); }
+
+.add-block-btn {
+  width: calc(100% - 48px);
+  margin: 0 24px 16px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+}
+.add-block-btn:hover { background: #e55c28; transform: translateY(-1px); }
+
+/* BLOCK REASON MODAL */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: flex-end;
+  z-index: 200;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.active { display: flex; }
+
+.modal-sheet {
+  width: 100%;
+  background: var(--white);
+  border-radius: 28px 28px 0 0;
+  padding: 24px;
+  animation: slideUp 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.modal-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  margin: 0 auto 20px;
+}
+
+.modal-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.modal-subtitle { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 18px; line-height: 1.5; }
+
+.reason-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+.chip:hover, .chip.selected { background: var(--orange-light); border-color: var(--orange); color: var(--orange); }
+
+.reason-textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  resize: none;
+  height: 70px;
+  outline: none;
+  color: var(--text);
+  transition: border-color 0.2s;
+  font-weight: 600;
+}
+.reason-textarea:focus { border-color: var(--orange); }
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.btn-cancel {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-unlock {
+  background: var(--orange);
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+}
+.btn-unlock:hover { background: #e55c28; }
+.btn-unlock:disabled { background: var(--border); color: var(--muted); box-shadow: none; cursor: not-allowed; }
+
+/* ===== SETTINGS TAB ===== */
+.settings-header {
+  padding: 20px 24px 12px;
+}
+.settings-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 26px;
+  color: var(--text);
+}
+
+.settings-list { padding: 0 24px; }
+
+.settings-section { margin-bottom: 20px; }
+
+.settings-section-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.settings-item {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: none;
+  width: 100%;
+  font-family: 'Nunito', sans-serif;
+  text-align: left;
+}
+.settings-item:first-child { border-radius: var(--radius) var(--radius) 6px 6px; }
+.settings-item:last-child { border-radius: 6px 6px var(--radius) var(--radius); margin-bottom: 0; }
+.settings-item:only-child { border-radius: var(--radius); }
+.settings-item:hover { background: var(--bg); }
+
+.settings-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.settings-text { flex: 1; }
+.settings-item-name { font-weight: 800; font-size: 14px; color: var(--text); }
+.settings-item-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+.settings-arrow { color: var(--muted); font-size: 16px; }
+
+.profile-card {
+  background: linear-gradient(135deg, #ff9a9e, #fecfef);
+  border-radius: var(--radius);
+  margin: 0 24px 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.profile-name { font-family: 'Fredoka One', cursive; font-size: 20px; color: #7d0000; }
+.profile-sub { font-size: 12px; color: #a04040; font-weight: 600; margin-top: 2px; }
+
+/* TOAST */
+.toast {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 300;
+  display: none;
+  animation: toastIn 0.3s ease;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="status-time" id="clockTime">10:17</span>
+    <div style="width:120px;height:28px;background:#1a1a1a;border-radius:0 0 16px 16px;margin:0 auto;position:absolute;left:50%;transform:translateX(-50%);top:0"></div>
+    <div class="status-icons">📶 🔋</div>
+  </div>
+
+  <div class="screen">
+    <!-- TABS -->
+    <div class="tab-content" id="tabContent">
+
+      <!-- HOME -->
+      <div class="tab-pane active" id="tab-home">
+        <div class="home-header">
+          <div class="home-title">Lockin</div>
+          <button class="help-btn" onclick="showToast('💡 Your brain health score is based on your screen habits!')">?</button>
+        </div>
+
+        <div class="brain-section">
+          <div class="brain-wrap" onclick="brainTap()">
+            <div class="brain-ring"></div>
+            <svg class="brain-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- Body shadow -->
+              <ellipse cx="100" cy="185" rx="45" ry="8" fill="rgba(0,0,0,0.1)"/>
+              <!-- Legs -->
+              <rect x="72" y="158" width="18" height="30" rx="9" fill="#c07850"/>
+              <rect x="110" y="158" width="18" height="30" rx="9" fill="#c07850"/>
+              <!-- Brain body -->
+              <ellipse cx="100" cy="95" rx="62" ry="68" fill="#d4896a"/>
+              <!-- Brain folds -->
+              <path d="M50 80 Q60 60 80 70 Q90 55 110 65 Q125 52 140 68 Q155 58 158 80" stroke="#c07850" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M45 100 Q55 88 70 95 Q82 82 98 92 Q112 78 130 90 Q144 80 155 100" stroke="#c07850" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M48 120 Q60 110 75 118 Q88 105 105 115 Q118 104 135 114 Q148 106 155 120" stroke="#c07850" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Dividing line -->
+              <path d="M100 30 Q102 100 100 168" stroke="#c07850" stroke-width="2.5" fill="none"/>
+              <!-- Eyes -->
+              <circle cx="78" cy="130" r="12" fill="white"/>
+              <circle cx="122" cy="130" r="12" fill="white"/>
+              <circle cx="80" cy="131" r="7" fill="#2c1a0e"/>
+              <circle cx="124" cy="131" r="7" fill="#2c1a0e"/>
+              <circle cx="82" cy="129" r="2.5" fill="white"/>
+              <circle cx="126" cy="129" r="2.5" fill="white"/>
+              <!-- Smile -->
+              <path d="M84 148 Q100 162 116 148" stroke="#c07850" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Cheeks -->
+              <ellipse cx="62" cy="140" rx="10" ry="6" fill="#e8a090" opacity="0.6"/>
+              <ellipse cx="138" cy="140" rx="10" ry="6" fill="#e8a090" opacity="0.6"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="health-score">
+          <div class="score-num" id="scoreNum">92</div>
+          <div class="score-bar-wrap">
+            <div class="score-bar" id="scoreBar" style="width:92%"></div>
+          </div>
+          <div class="score-label">Health <span style="font-size:14px">ℹ️</span></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-card-label">Brainrot Screen Time</div>
+            <div class="stat-card-value" id="screenTimeVal">2h 23m</div>
+            <div class="stat-card-sub">↑ 14min vs yesterday</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label">Pickups</div>
+            <div class="stat-card-value" id="pickupsVal">65</div>
+            <div class="stat-card-sub">Every ~22 minutes</div>
+          </div>
+        </div>
+
+        <!-- MOOD -->
+        <div class="mood-banner" id="moodBanner">
+          <div class="mood-emoji">😊</div>
+          <div class="mood-text">
+            <h3>Your brain is doing okay!</h3>
+            <p>Cut Instagram by 15 min today to boost your score to 95!</p>
+          </div>
+        </div>
+
+        <!-- TOP OFFENDERS -->
+        <div class="section-card">
+          <div class="section-head">
+            Top Offenders
+            <button class="see-all" onclick="switchTab('history')">See All →</button>
+          </div>
+          <div id="offendersList"></div>
+        </div>
+
+        <!-- WEEKLY INSIGHTS -->
+        <div class="section-card" style="margin-bottom:16px">
+          <div class="section-head">This Week</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center">
+            <div>
+              <div style="font-size:22px;font-family:'Fredoka One',cursive;color:var(--green)">4h 2m</div>
+              <div style="font-size:10px;color:var(--muted);font-weight:700">Time Saved</div>
+            </div>
+            <div>
+              <div style="font-size:22px;font-family:'Fredoka One',cursive;color:var(--orange)">🔥 7</div>
+              <div style="font-size:10px;color:var(--muted);font-weight:700">Day Streak</div>
+            </div>
+            <div>
+              <div style="font-size:22px;font-family:'Fredoka One',cursive;color:var(--blue)">↓18%</div>
+              <div style="font-size:10px;color:var(--muted);font-weight:700">vs Last Week</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="tab-pane" id="tab-history">
+        <div class="history-header">
+          <h2>📊 History</h2>
+          <p>Your screen time over the past 7 days</p>
+        </div>
+
+        <div class="week-chart section-card" style="margin:0 24px 16px">
+          <div class="section-head">Daily Usage (hours)</div>
+          <div class="chart-bars" id="chartBars"></div>
+        </div>
+
+        <div class="history-list" id="historyList"></div>
+      </div>
+
+      <!-- DETOX -->
+      <div class="tab-pane" id="tab-detox">
+        <div class="detox-header">
+          <h2>🧘 Detox</h2>
+          <p>Give your brain the rest it deserves</p>
+        </div>
+
+        <div class="detox-timer">
+          <div class="timer-label">DETOX SESSION</div>
+          <div class="timer-num" id="timerDisplay">00:00</div>
+          <div style="font-size:11px;opacity:0.7;margin-bottom:4px">All brainrot apps blocked</div>
+          <button class="timer-btn" id="timerBtn" onclick="toggleTimer()">Start Detox</button>
+        </div>
+
+        <div class="detox-modes">
+          <div class="detox-mode-card selected" style="background:#fff3e0" onclick="selectMode(this, 'Focus')">
+            <div class="mode-icon">🎯</div>
+            <div class="mode-name">Focus</div>
+            <div class="mode-desc">Block social apps</div>
+          </div>
+          <div class="detox-mode-card" style="background:#e8f5e9" onclick="selectMode(this, 'Deep Work')">
+            <div class="mode-icon">💻</div>
+            <div class="mode-name">Deep Work</div>
+            <div class="mode-desc">Only work apps</div>
+          </div>
+          <div class="detox-mode-card" style="background:#e3f2fd" onclick="selectMode(this, 'Sleep')">
+            <div class="mode-icon">😴</div>
+            <div class="mode-name">Sleep</div>
+            <div class="mode-desc">Block everything</div>
+          </div>
+          <div class="detox-mode-card" style="background:#f3e5f5" onclick="selectMode(this, 'Mindful')">
+            <div class="mode-icon">🌿</div>
+            <div class="mode-name">Mindful</div>
+            <div class="mode-desc">Gentle reminders</div>
+          </div>
+        </div>
+
+        <div class="streak-section" style="margin:0 24px 16px">
+          <div class="section-head">🔥 7 Day Streak — Keep it up!</div>
+          <div class="streak-dots" id="streakDots"></div>
+        </div>
+
+        <div class="section-card" style="margin:0 24px 16px">
+          <div class="section-head">Detox Achievements</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-top:4px">
+            ${['🥉 3 days','🥈 7 days','🥇 14 days','💎 30 days'].map((a,i)=>`
+              <div style="padding:10px 4px;background:${i<2?'var(--green-light)':'var(--bg)'};border-radius:12px;border:2px solid ${i<2?'var(--green)':'var(--border)'}">
+                <div style="font-size:22px">${a.split(' ')[0]}</div>
+                <div style="font-size:9px;font-weight:700;color:${i<2?'var(--green)':'var(--muted)'};margin-top:2px">${a.split(' ')[1]+' '+a.split(' ')[2]||''}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCKING -->
+      <div class="tab-pane" id="tab-blocking">
+        <div class="blocking-header">
+          <h2>🚫 Blocking</h2>
+          <p>Manage which apps are blocked</p>
+        </div>
+
+        <button class="add-block-btn" onclick="showModal()">+ Add App to Block List</button>
+        <div class="blocked-apps-list" id="blockedList"></div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="tab-pane" id="tab-settings">
+        <div class="settings-header">
+          <h2>⚙️ Settings</h2>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-avatar">🧠</div>
+          <div>
+            <div class="profile-name">Your Brain</div>
+            <div class="profile-sub">🔥 7 day streak · Score: 92</div>
+          </div>
+        </div>
+
+        <div class="settings-list">
+          <div class="settings-section">
+            <div class="settings-section-title">Limits</div>
+            <button class="settings-item" onclick="showToast('⏱️ Daily limits configured!')">
+              <div class="settings-icon" style="background:#fff3e0">⏱️</div>
+              <div class="settings-text"><div class="settings-item-name">Daily Screen Limits</div><div class="settings-item-sub">Set per-app time limits</div></div>
+              <span class="settings-arrow">›</span>
+            </button>
+            <button class="settings-item" onclick="showToast('📅 Schedules updated!')">
+              <div class="settings-icon" style="background:#e3f2fd">📅</div>
+              <div class="settings-text"><div class="settings-item-name">Block Schedules</div><div class="settings-item-sub">Bedtime, work hours, etc.</div></div>
+              <span class="settings-arrow">›</span>
+            </button>
+            <button class="settings-item" onclick="showToast('🔐 PIN protection enabled!')">
+              <div class="settings-icon" style="background:#fce4ec">🔐</div>
+              <div class="settings-text"><div class="settings-item-name">Block PIN</div><div class="settings-item-sub">Prevent easy override</div></div>
+              <span class="settings-arrow">›</span>
+            </button>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-title">Notifications</div>
+            <button class="settings-item" onclick="showToast('🔔 Reminders set!')">
+              <div class="settings-icon" style="background:#e8f5e9">🔔</div>
+              <div class="settings-text"><div class="settings-item-name">Usage Reminders</div><div class="settings-item-sub">Get alerts at 50%, 75%, 100%</div></div>
+              <span class="settings-arrow">›</span>
+            </button>
+            <button class="settings-item" onclick="showToast('📊 Weekly report enabled!')">
+              <div class="settings-icon" style="background:#f3e5f5">📊</div>
+              <div class="settings-text"><div class="settings-item-name">Weekly Report</div><div class="settings-item-sub">Every Sunday morning</div></div>
+              <span class="settings-arrow">›</span>
+            </button>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-title">Account</div>
+            <button class="settings-item" onclick="showToast('☁️ Data synced!')">
+              <div class="settings-icon" style="background:#e1f5fe">☁️</div>
+              <div class="settings-text"><div class="settings-item-name">Sync & Backup</div><div class="settings-item-sub">Cloud sync enabled</div></div>
+              <span class="settings-arrow">›</span>
+            </button>
+            <button class="settings-item" onclick="showToast('👥 Family link sent!')">
+              <div class="settings-icon" style="background:#fff9c4">👨‍👩‍👧</div>
+              <div class="settings-text"><div class="settings-item-name">Family Sharing</div><div class="settings-item-sub">Monitor family screen time</div></div>
+              <span class="settings-arrow">›</span>
+            </button>
+            <button class="settings-item" onclick="showToast('⭐ Thank you for the review!')">
+              <div class="settings-icon" style="background:#ffecb3">⭐</div>
+              <div class="settings-text"><div class="settings-item-name">Rate Brainrot</div><div class="settings-item-sub">Help us grow!</div></div>
+              <span class="settings-arrow">›</span>
+            </button>
+          </div>
+
+          <div style="text-align:center;padding:16px 0 8px;color:var(--muted);font-size:11px;font-weight:600">
+            Lockin v2.1.0 · Made with 🧠 for your focus
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end tab-content -->
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+      <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" id="nav-history" onclick="switchTab('history')">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">History</span>
+      </button>
+      <button class="nav-item center" id="nav-detox" onclick="switchTab('detox')">
+        <span class="nav-icon">🧠</span>
+      </button>
+      <button class="nav-item" id="nav-blocking" onclick="switchTab('blocking')">
+        <span class="nav-icon">🚫</span>
+        <span class="nav-label">Blocking</span>
+      </button>
+      <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </div>
+
+    <!-- REASON MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title" id="modalTitle">🚫 App Blocked!</div>
+        <div class="modal-subtitle" id="modalSubtitle">Your Instagram limit (30 min) is up. Need access? Tell us why — we'll grant 10 min.</div>
+        <div class="reason-chips">
+          <div class="chip" onclick="selectChip(this,'Work task')">💼 Work task</div>
+          <div class="chip" onclick="selectChip(this,'Contact someone')">📞 Contact someone</div>
+          <div class="chip" onclick="selectChip(this,'Quick check')">👀 Quick check</div>
+          <div class="chip" onclick="selectChip(this,'It\'s urgent')">🚨 It's urgent</div>
+        </div>
+        <textarea class="reason-textarea" id="reasonTA" placeholder="Or type your reason here..."></textarea>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Stay Off 💪</button>
+          <button class="btn-unlock" id="unlockBtn" onclick="doUnlock()" disabled>Unlock 10 min</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+// DATA
+const appsData = [
+  { id:1, name:'YouTube',   icon:'▶️',  bg:'#ffebee', limit:60, used:58, color:'#e74c3c' },
+  { id:2, name:'Instagram', icon:'📸',  bg:'#fce4ec', limit:30, used:35, color:'#e91e63' },
+  { id:3, name:'X (Twitter)',icon:'🐦', bg:'#e3f2fd', limit:25, used:26, color:'#1da1f2' },
+  { id:4, name:'TikTok',    icon:'🎵',  bg:'#f3e5f5', limit:20, used:12, color:'#9c27b0' },
+  { id:5, name:'Reddit',    icon:'🤖',  bg:'#fff3e0', limit:20, used:8,  color:'#ff5722' },
+  { id:6, name:'Snapchat',  icon:'👻',  bg:'#fffde7', limit:15, used:4,  color:'#f1c40f' },
+];
+
+const historyData = [
+  { day:'Mon', h:3.2, apps:[{n:'YouTube',t:'1h 12m'},{n:'Instagram',t:'58m'}] },
+  { day:'Tue', h:2.8, apps:[{n:'TikTok',t:'1h 2m'},{n:'X',t:'44m'}] },
+  { day:'Wed', h:4.1, apps:[{n:'YouTube',t:'2h 1m'},{n:'Reddit',t:'38m'}] },
+  { day:'Thu', h:1.9, apps:[{n:'Instagram',t:'52m'},{n:'Snapchat',t:'28m'}] },
+  { day:'Fri', h:3.5, apps:[{n:'YouTube',t:'1h 28m'},{n:'TikTok',t:'56m'}] },
+  { day:'Sat', h:5.2, apps:[{n:'YouTube',t:'2h 34m'},{n:'Instagram',t:'1h 8m'}] },
+  { day:'Sun', h:2.4, apps:[{n:'X',t:'1h 2m'},{n:'Reddit',t:'42m'}] },
+];
+
+let selectedChip = '';
+let timerRunning = false;
+let timerSec = 0;
+let timerInt = null;
+let currentTab = 'home';
+
+// CLOCK
+function updateClock() {
+  const now = new Date();
+  let h = now.getHours(), m = now.getMinutes();
+  document.getElementById('clockTime').textContent = `${h}:${m < 10 ? '0'+m : m}`;
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+// TABS
+function switchTab(name) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  currentTab = name;
+}
+
+// RENDER OFFENDERS
+function renderOffenders() {
+  const top3 = [...appsData].sort((a,b) => b.used - a.used).slice(0,3);
+  const max = top3[0].used;
+  document.getElementById('offendersList').innerHTML = top3.map(app => `
+    <div class="offender-row" onclick="openBlockModal('${app.name}', ${app.limit}, ${app.used})">
+      <div class="app-icon-wrap" style="background:${app.bg}">${app.icon}</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between">
+          <span class="offender-name">${app.name}</span>
+          <span class="offender-time">${app.used >= 60 ? Math.floor(app.used/60)+'h '+(app.used%60)+'m' : app.used+'m'}</span>
+        </div>
+        <div class="offender-bar-wrap">
+          <div class="offender-bar" style="width:${(app.used/max*100).toFixed(0)}%;background:${app.color}"></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// RENDER HISTORY
+function renderHistory() {
+  // Chart
+  const max = Math.max(...historyData.map(d => d.h));
+  const colors = ['#e74c3c','#f39c12','#3498db','#2ecc71','#9b59b6','#e91e63','#1abc9c'];
+  document.getElementById('chartBars').innerHTML = historyData.map((d,i) => `
+    <div class="chart-bar-col">
+      <div class="bar-val">${d.h}h</div>
+      <div class="bar-fill" style="height:${(d.h/max*90).toFixed(0)}%;background:${colors[i]}"></div>
+      <div class="bar-label">${d.day}</div>
+    </div>`).join('');
+
+  // Days list
+  document.getElementById('historyList').innerHTML = [...historyData].reverse().map(d => `
+    <div class="history-day">
+      <div class="history-day-head">
+        <span class="history-day-name">${d.day}</span>
+        <span class="history-day-total">${d.h}h total</span>
+      </div>
+      ${d.apps.map(a => `
+        <div class="offender-row">
+          <span class="offender-name" style="font-size:13px">${a.n}</span>
+          <span class="offender-time">${a.t}</span>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// RENDER BLOCKING LIST
+function renderBlocking() {
+  document.getElementById('blockedList').innerHTML = appsData.map(app => `
+    <div class="block-app-card" onclick="openBlockModal('${app.name}', ${app.limit}, ${app.used})">
+      <div class="app-icon-wrap" style="background:${app.bg};width:44px;height:44px;border-radius:12px;font-size:22px">${app.icon}</div>
+      <div class="block-app-info">
+        <div class="block-app-name">${app.name}</div>
+        <div class="block-app-meta">Limit: ${app.limit}min · Used: ${app.used}min today ${app.used >= app.limit ? '⛔' : '✅'}</div>
+        <div style="height:4px;background:var(--border);border-radius:4px;margin-top:6px;overflow:hidden">
+          <div style="height:100%;width:${Math.min(app.used/app.limit*100,100).toFixed(0)}%;background:${app.used>=app.limit?'var(--red)':app.used/app.limit>0.75?'var(--yellow)':'var(--green)'};border-radius:4px;transition:width 0.8s"></div>
+        </div>
+      </div>
+      <button class="toggle-switch ${app.used >= app.limit ? 'on' : ''}" onclick="event.stopPropagation();this.classList.toggle('on');showToast('Blocking updated!')"></button>
+    </div>`).join('');
+}
+
+// RENDER STREAK
+function renderStreak() {
+  const days = ['M','T','W','T','F','S','S'];
+  document.getElementById('streakDots').innerHTML = days.map((d,i) =>
+    `<div class="s-dot ${i < 6 ? 'done' : 'today'}">${i < 6 ? '✓' : d}</div>`
+  ).join('');
+}
+
+// BRAIN TAP
+let tapCount = 0;
+const brainMoods = ['😊','😄','🥰','😎','🤩'];
+function brainTap() {
+  tapCount++;
+  const score = Math.min(92 + tapCount, 100);
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('scoreBar').style.width = score + '%';
+  showToast(tapCount < 3 ? '🧠 Your brain loves attention!' : '💆 Maximum brain health reached! 🎉');
+  if (tapCount % 3 === 0) {
+    document.getElementById('moodBanner').querySelector('.mood-emoji').textContent = brainMoods[tapCount % brainMoods.length];
+  }
+}
+
+// DETOX TIMER
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  const btn = document.getElementById('timerBtn');
+  if (timerRunning) {
+    btn.textContent = 'Stop Detox';
+    btn.classList.add('active');
+    timerInt = setInterval(() => {
+      timerSec++;
+      const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+      const s = String(timerSec%60).padStart(2,'0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }, 1000);
+    showToast('🧘 Detox started! Stay strong!');
+  } else {
+    clearInterval(timerInt);
+    btn.textContent = 'Start Detox';
+    btn.classList.remove('active');
+    if (timerSec > 0) showToast(`✅ Detox done! ${Math.floor(timerSec/60)}m ${timerSec%60}s`);
+    timerSec = 0;
+    document.getElementById('timerDisplay').textContent = '00:00';
+  }
+}
+
+function selectMode(el, name) {
+  document.querySelectorAll('.detox-mode-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  showToast(`${name} mode selected!`);
+}
+
+// MODAL
+function openBlockModal(name, limit, used) {
+  if (used >= limit) {
+    document.getElementById('modalTitle').textContent = `🚫 ${name} Blocked!`;
+    document.getElementById('modalSubtitle').textContent = `Your ${name} limit (${limit} min) is up for today. Need access? Tell us why — we'll grant you 10 more minutes.`;
+    selectedChip = '';
+    document.getElementById('reasonTA').value = '';
+    document.getElementById('unlockBtn').disabled = true;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    document.getElementById('modalOverlay').classList.add('active');
+  } else {
+    showToast(`${name}: ${limit - used} min remaining today`);
+  }
+}
+
+function showModal() {
+  document.getElementById('modalTitle').textContent = '➕ Block an App';
+  document.getElementById('modalSubtitle').textContent = 'Tell us which app you want to limit and why. We\'ll add it to your block list.';
+  document.getElementById('unlockBtn').textContent = 'Add to Block List';
+  document.getElementById('unlockBtn').disabled = false;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.getElementById('unlockBtn').textContent = 'Unlock 10 min';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function selectChip(el, val) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedChip = val;
+  document.getElementById('unlockBtn').disabled = false;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('reasonTA').addEventListener('input', function() {
+    document.getElementById('unlockBtn').disabled = !(this.value.length > 5 || selectedChip);
+  });
+});
+
+function doUnlock() {
+  const reason = selectedChip || document.getElementById('reasonTA').value;
+  closeModal();
+  showToast(`✅ 10 min unlocked\n"${reason.substring(0,25)}"`);
+}
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2500);
+}
+
+// SIMULATE LIVE UPDATES
+function simulateLive() {
+  setInterval(() => {
+    appsData.forEach(a => {
+      if (Math.random() > 0.6) a.used = Math.min(a.used + 1, a.limit + 10);
+    });
+    const total = appsData.reduce((s,a) => s+a.used, 0);
+    const h = Math.floor(total/60), m = total%60;
+    if(document.getElementById('screenTimeVal')) {
+      document.getElementById('screenTimeVal').textContent = `${h}h ${m}m`;
+    }
+    if(currentTab==='home') renderOffenders();
+    if(currentTab==='blocking') renderBlocking();
+  }, 20000);
+}
+
+// INIT
+renderOffenders();
+renderHistory();
+renderBlocking();
+renderStreak();
+simulateLive();
+
+// Reason textarea listener
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'reasonTA') {
+    document.getElementById('unlockBtn').disabled = !(e.target.value.length > 5 || selectedChip);
+  }
+});
+</script>
+</body>
+</html>
